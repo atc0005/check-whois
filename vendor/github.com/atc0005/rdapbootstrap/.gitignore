@@ -1,0 +1,41 @@
+# Copyright 2026 Adam Chalkley
+#
+# https://github.com/atc0005/rdapbootstrap
+#
+# Licensed under the BSD License. See LICENSE file in the project root for
+# full license information.
+
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Ignore local Visual Studio Code settings
+.vscode/
+
+# Ignore local "scratch" directory of temporary files
+/scratch
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
+.env
+
+/release_assets
+
+# Ignore downloaded copy of upstream file that might persist after local
+# testing.
+/dns-new.json

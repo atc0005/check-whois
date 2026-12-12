@@ -18,22 +18,13 @@ import (
 	"github.com/atc0005/check-whois/internal/domain/metadata"
 	rdapDomain "github.com/atc0005/check-whois/internal/domain/rdap"
 	whoisDomain "github.com/atc0005/check-whois/internal/domain/whois"
+	"github.com/atc0005/rdapbootstrap"
 	"github.com/likexian/whois"
 	whoisparser "github.com/likexian/whois-parser"
 	"github.com/openrdap/rdap"
 	"github.com/openrdap/rdap/bootstrap"
 	"github.com/rs/zerolog"
 )
-
-// Sourced periodically from https://data.iana.org/rdap/dns.json
-//
-// See also:
-// - https://deployment.rdap.org/
-// - https://www.iana.org/assignments/rdap-dns
-// - https://about.rdap.org/#additional
-//
-//go:embed dns.json
-var bootstrapRegistryFile []byte
 
 // mustUseWHOIS indicates whether a WHOIS query (deprecated) is necessary to
 // obtain information for a given domain or whether a RDAP query (default)
@@ -93,7 +84,7 @@ func rdapQuery(cfg *config.Config, rdapClient *rdap.Client, ageWarning time.Time
 		)
 	}
 
-	domain, err := rdapDomain.New(rd, bootstrapRegistryFile, ageWarning, ageCritical)
+	domain, err := rdapDomain.New(rd, rdapbootstrap.EmbeddedRegistryFile, ageWarning, ageCritical)
 	if err != nil {
 		return nil, fmt.Errorf(
 			"failed to parse domain metadata: %w", err,
