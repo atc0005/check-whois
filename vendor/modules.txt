@@ -49,7 +49,7 @@ github.com/xhit/go-str2duration/v2
 ## explicit; go 1.26.0
 golang.org/x/crypto/pkcs12
 golang.org/x/crypto/pkcs12/internal/rc2
-# golang.org/x/net v0.64.0
+# golang.org/x/net v0.65.0
 ## explicit; go 1.26.0
 golang.org/x/net/idna
 golang.org/x/net/internal/socks
