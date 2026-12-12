@@ -26,6 +26,23 @@ The following types of changes will be recorded in this file:
 
 - placeholder
 
+## [v0.6.1] - 2026-12-12
+
+### Changed
+
+- (GH-879) Build Image: Bump atc0005/go-ci from go-ci-oldstable-build-v0.23.25 to go-ci-oldstable-build-v0.23.31 in /dependabot/docker/builds
+- (GH-893) Drop local dns.json, use atc0005/rdapbootstrap
+- (GH-863) Go Dependency: Bump github.com/mattn/go-colorable from 0.1.15 to 0.1.16
+- (GH-886) Go Dependency: Bump golang.org/x/crypto from 0.57.0 to 0.61.0
+- (GH-884) Go Dependency: Bump golang.org/x/net from 0.64.0 to 0.65.0
+- (GH-876) Go Dependency: Bump golang.org/x/sys from 0.48.0 to 0.50.0
+- (GH-889) Go Dependency: Bump golang.org/x/sys from 0.50.0 to 0.51.0
+- (GH-878) Go Dependency: Bump golang.org/x/text from 0.42.0 to 0.44.0
+
+### Fixed
+
+- (GH-894) Amend bootstrap unmarshal error handling
+
 ## [v0.6.0] - 2026-09-16
 
 ### Added
@@ -944,7 +961,8 @@ Features of this release:
   - choice of `disabled`, `panic`, `fatal`, `error`, `warn`, `info` (the
     default), `debug` or `trace`.
 
-[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.6.1...HEAD
+[v0.6.1]: https://github.com/atc0005/check-whois/releases/tag/v0.6.1
 [v0.6.0]: https://github.com/atc0005/check-whois/releases/tag/v0.6.0
 [v0.5.17]: https://github.com/atc0005/check-whois/releases/tag/v0.5.17
 [v0.5.16]: https://github.com/atc0005/check-whois/releases/tag/v0.5.16
