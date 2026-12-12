@@ -23,6 +23,8 @@ import (
 	"github.com/atc0005/check-whois/internal/domain/metadata"
 
 	"github.com/atc0005/go-nagios"
+
+	"github.com/atc0005/rdapbootstrap"
 )
 
 func main() {
@@ -90,7 +92,7 @@ func main() {
 
 	// Create new cache using embedded local file.
 	bootstrapCache := cache.NewMemoryCache()
-	if err := bootstrapCache.Save(bootstrap.DNS.Filename(), bootstrapRegistryFile); err != nil {
+	if err := bootstrapCache.Save(bootstrap.DNS.Filename(), rdapbootstrap.EmbeddedRegistryFile); err != nil {
 		// We should not be encountering an error at this point unless the
 		// embedded JSON file is malformed. If that's the case, we need to
 		// immediately abort.
