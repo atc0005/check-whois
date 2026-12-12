@@ -10,8 +10,13 @@ module github.com/atc0005/check-whois
 // Set module version to highest value used by dependencies
 go 1.26.0
 
+// Allow for testing local changes before they're published.
+// replace github.com/atc0005/rdapbootstrap => ../rdapbootstrap-testing
+// replace github.com/atc0005/rdapbootstrap => ../rdapbootstrap
+
 require (
 	github.com/atc0005/go-nagios v0.20.0
+	github.com/atc0005/rdapbootstrap v0.1.2
 	github.com/likexian/whois v1.15.7
 	github.com/likexian/whois-parser v1.24.21
 	github.com/openrdap/rdap v0.10.2
