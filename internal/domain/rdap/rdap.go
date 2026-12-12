@@ -30,10 +30,10 @@ func New(domain *rdap.Domain, bootstrapRegistryFile []byte, ageWarning time.Time
 	var bootstrapMetadata metadata.RDAPDNSBootstrap
 	if err := json.Unmarshal(bootstrapRegistryFile, &bootstrapMetadata); err != nil {
 		return nil, fmt.Errorf(
-			"unable to parse RDAP bootstrap file for Domain Name System registrations: %w",
+			"unable to parse RDAP bootstrap file for Domain Name System registrations: %w; %w",
+			err,
 			metadata.ErrMissingValue,
 		)
-
 	}
 
 	if domain == nil {
