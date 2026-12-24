@@ -14,7 +14,10 @@ go 1.26.0
 // replace github.com/atc0005/rdapbootstrap => ../rdapbootstrap-testing
 // replace github.com/atc0005/rdapbootstrap => ../rdapbootstrap
 
+// replace github.com/atc0005/domain-payload => ../domain-payload
+
 require (
+	github.com/atc0005/domain-payload v0.1.0
 	github.com/atc0005/go-nagios v0.20.0
 	github.com/atc0005/rdapbootstrap v0.1.2
 	github.com/likexian/whois v1.15.7

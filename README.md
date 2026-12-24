@@ -34,11 +34,14 @@ Go-based tooling to monitor WHOIS records.
   - [`OK` result](#ok-result)
   - [`WARNING` result](#warning-result)
   - [`CRITICAL` result](#critical-result)
+- [Troubleshooting](#troubleshooting)
+  - [General](#general)
+  - [Encoded payloads](#encoded-payloads)
 - [License](#license)
 - [References](#references)
   - [Related projects](#related-projects)
   - [Dependencies](#dependencies)
-  - [General](#general)
+  - [General](#general-1)
 
 ## Project home
 
@@ -120,21 +123,28 @@ feedback that you may have. Thanks in advance!
 ## Features
 
 - Nagios plugin for monitoring domain expiration via RDAP (default) and WHOIS (fallback) records
-
 - Optional use of custom WHOIS server
-
 - Optional use of custom RDAP server URL
-
 - Optional disabling of referral lookups
-
 - Optional branding "signature"
   - used to indicate what Nagios plugin (and what version) is responsible for
     the service check result
-
 - Optional, leveled logging using `rs/zerolog` package
   - [`logfmt`][logfmt] format output (to `stderr`)
   - choice of `disabled`, `panic`, `fatal`, `error`, `warn`, `info` (the
     default), `debug` or `trace`.
+- Optional support for embedding an encoded domain metadata payload
+  - disabled by default to retain existing plugin behavior
+  - the intent is to "shuttle" a payload of domain metadata in structured
+    format from the plugin, to the monitoring system and to downstream tools
+    (e.g., via API call) so that the payload can be retrieved, decoded, &
+    unmarshaled to a supported data structure for further domain
+    evaluation
+    - see also the <https://github.com/atc0005/domain-payload> and
+      <https://github.com/atc0005/go-nagios> projects for the data structures
+      and supporting logic used in the encoding/decoding process
+- Optional support for overriding the default domain metadata format
+  version used when generating payloads
 
 ## Changelog
 
@@ -240,18 +250,20 @@ binaries.
 
 #### `check_whois`
 
-| Flag                          | Required | Default | Repeat | Possible                                                                | Description                                                                                                         |
-| ----------------------------- | -------- | ------- | ------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `branding`                    | No       | `false` | No     | `branding`                                                              | Toggles emission of branding details with plugin status details. This output is disabled by default.                |
-| `h`, `help`                   | No       | `false` | No     | `h`, `help`                                                             | Show Help text along with the list of supported flags.                                                              |
-| `v`, `version`                | No       | `false` | No     | `v`, `version`                                                          | Whether to display application version and then immediately exit application.                                       |
-| `c`, `age-critical`           | No       | 15      | No     | *positive whole number of days*                                         | The number of days remaining before domain expiration when a `CRITICAL` state is triggered.                         |
-| `w`, `age-warning`            | No       | 30      | No     | *positive whole number of days*                                         | The number of days remaining before domain expiration when a `WARNING` state is triggered.                          |
-| `ll`, `log-level`             | No       | `info`  | No     | `disabled`, `panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace` | Log message priority filter. Log messages with a lower level are ignored.                                           |
-| `d`, `domain`                 | **Yes**  |         | No     | *domain name*                                                           | The name of the domain whose WHOIS records will be evaluated.                                                       |
-| `s`, `server`, `whois-server` | No       |         | No     | *valid WHOIS server fqdn*                                               | The name of the optional domain registrar WHOIS server to use for queries. Only used if a WHOIS query is performed. |
-| `rdap-url`                    | No       |         | No     | *valid RDAP server URL*                                                 | The optional RDAP server URL to use for RDAP queries. Only used if a RDAP query is performed.                       |
-| `disable-ref-lookups`         | No       | `false` | No     | `true`, `false`                                                         | Disables WHOIS server referral lookups. Lookups are enabled by default.                                             |
+| Flag                          | Required | Default | Repeat | Possible                                                                | Description                                                                                                                                                                                                                     |
+| ----------------------------- | -------- | ------- | ------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `branding`                    | No       | `false` | No     | `branding`                                                              | Toggles emission of branding details with plugin status details. This output is disabled by default.                                                                                                                            |
+| `h`, `help`                   | No       | `false` | No     | `h`, `help`                                                             | Show Help text along with the list of supported flags.                                                                                                                                                                          |
+| `v`, `version`                | No       | `false` | No     | `v`, `version`                                                          | Whether to display application version and then immediately exit application.                                                                                                                                                   |
+| `c`, `age-critical`           | No       | 15      | No     | *positive whole number of days*                                         | The number of days remaining before domain expiration when a `CRITICAL` state is triggered.                                                                                                                                     |
+| `w`, `age-warning`            | No       | 30      | No     | *positive whole number of days*                                         | The number of days remaining before domain expiration when a `WARNING` state is triggered.                                                                                                                                      |
+| `ll`, `log-level`             | No       | `info`  | No     | `disabled`, `panic`, `fatal`, `error`, `warn`, `info`, `debug`, `trace` | Log message priority filter. Log messages with a lower level are ignored.                                                                                                                                                       |
+| `d`, `domain`                 | **Yes**  |         | No     | *domain name*                                                           | The name of the domain whose WHOIS records will be evaluated.                                                                                                                                                                   |
+| `s`, `server`, `whois-server` | No       |         | No     | *valid WHOIS server fqdn*                                               | The name of the optional domain registrar WHOIS server to use for queries. Only used if a WHOIS query is performed.                                                                                                             |
+| `rdap-url`                    | No       |         | No     | *valid RDAP server URL*                                                 | The optional RDAP server URL to use for RDAP queries. Only used if a RDAP query is performed.                                                                                                                                   |
+| `disable-ref-lookups`         | No       | `false` | No     | `true`, `false`                                                         | Disables WHOIS server referral lookups. Lookups are enabled by default.                                                                                                                                                         |
+| `payload`                     | No       | `false` | No     | `true`, `false`                                                         | Toggles emission of encoded domain metadata payload. This output is disabled by default.                                                                                                                                        |
+| `payload-format`              | No       | `1`     | No     | *positive whole number for valid payload format version*                | Specifies the format version to use when generating the (optional) domain metadata payload. Format version `0` is unstable and intended for development purposes only. Format version `1` is the initial stable format version. |
 
 > [!IMPORTANT]
 >
@@ -365,6 +377,58 @@ WHOIS metadata for "godaddy.com" domain:
 * Registrar Name: GoDaddy.com, LLC
 * Registrant Name:
 * Registrant Email: select contact domain holder link at https://www.godaddy.com/whois/results.aspx?domain=godaddy.com
+```
+
+## Troubleshooting
+
+### General
+
+General troubleshooting suggestions:
+
+- enable debug logging
+- test *from* the monitoring system using the plugin directly
+  - while testing locally can be useful, it is likely that your org has
+    already added required firewall/security rules to permit your monitoring
+    system to successfully reach target systems
+
+### Encoded payloads
+
+The current encoding format used for the certificate metadata payload is
+`Ascii85`.
+
+While the character set used by this encoding complies with Nagios character
+set restrictions and in general doesn't cause issues (either when consumed by
+monitoring systems when emitted as part of plugin output or downstream systems
+consuming notifications) there is one notable exception.
+
+When Nagios notifications are sent to a Mailman mailing list the applies
+heuristics may incorrectly detect an email notification with an embedded
+payload as (entirely) binary. The hotfix for that situation for a Nagios XI
+instance running on RHEL 8 was:
+
+1. Install the `mutt` email CLI package
+1. Update Nagios to use `/usr/bin/mutt` in place of `/bin/mail` (provided by
+   the `mailx` package)
+1. Explicitly add a `Content-Type` header with value of `text/plain`
+
+Prior to those changes the custom `notify-service-by-email-verbose` command
+definition was:
+
+`/usr/bin/printf "%b" "\n***** Nagios Monitor XI Alert *****\n\nNotification Type: $NOTIFICATIONTYPE$\n\nService: $SERVICEDESC$\nHost: $HOSTNAME$\nHost Description: $HOSTALIAS$\nHost Notes: $HOSTNOTES$\nService Notes: $SERVICENOTES$\nAddress: $HOSTADDRESS$\nState: $SERVICESTATE$\n\nDate/Time: $LONGDATETIME$\n\nService Output:\n\n$SERVICEOUTPUT$\n\nAdditional Service Output (if available):\n\n$LONGSERVICEOUTPUT$\n" | /bin/mail -r "sender@example.com" -s "** $NOTIFICATIONTYPE$ Service Alert: \"$SERVICEDESC$\" for $HOSTNAME$ is $SERVICESTATE$ **" $CONTACTEMAIL$`
+
+This replaced the stock `notify-service-by-email` command which did not expose
+`LongServiceOutput` details.
+
+After swapping `/bin/mail` for `/usr/bin/mutt` the command definition looks
+like:
+
+`/usr/bin/printf "%b" '\n***** Nagios Monitor XI Alert *****\n\nNotification Type: $NOTIFICATIONTYPE$\n\nService: $SERVICEDESC$\nHost: $HOSTNAME$\nHost Description: $HOSTALIAS$\nHost Notes: $HOSTNOTES$\nService Notes: $SERVICENOTES$\nAddress: $HOSTADDRESS$\nState: $SERVICESTATE$\n\nDate/Time: $LONGDATETIME$\n\nService Output:\n\n$SERVICEOUTPUT$\n\nAdditional Service Output (if available):\n\n$LONGSERVICEOUTPUT$\n' | /usr/bin/mutt -e 'my_hdr From:sender@example.com' -e 'set content_type=text/plain' -e 'set send_charset="utf-8"' -s "** $NOTIFICATIONTYPE$ Service Alert: \"$SERVICEDESC$\" for $HOSTNAME$ is $SERVICESTATE$ **" $CONTACTEMAIL$`
+
+Specifically, this is the replacement command for `/bin/mail`:
+
+```diff
+-/bin/mail -r "sender@example.com" -s "** $NOTIFICATIONTYPE$ Service Alert: \"$SERVICEDESC$\" for $HOSTNAME$ is $SERVICESTATE$ **" $CONTACTEMAIL$
++/usr/bin/mutt -e 'my_hdr From:sender@example.com' -e 'set content_type=text/plain' -e 'set send_charset="utf-8"' -s "** $NOTIFICATIONTYPE$ Service Alert: \"$SERVICEDESC$\" for $HOSTNAME$ is $SERVICESTATE$ **" $CONTACTEMAIL$
 ```
 
 ## License
