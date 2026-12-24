@@ -54,8 +54,21 @@ type Domain struct {
 	// Name is the plaintext label for the domain.
 	Name string
 
-	// Status is the formatted collection of Domain Status values.
-	Status string
+	// StatusFormatted is the formatted collection of Domain Status values. If
+	// the domain metadata query response does not provide a collection of
+	// status values a new collection is provided with a placeholder value
+	// ([DefaultWhoISPlaceholderValue]) for display purposes.
+	StatusFormatted string
+
+	// Status is the original collection of Domain Status values taken
+	// directly from the domain metadata query response without any
+	// preprocessing/normalization applied.
+	//
+	// NOTE: For some TLDs (e.g., EDU) this collection may be empty. In that
+	// case an empty collection should be provided for this field to signify
+	// to any downstream processing that no status values were included in the
+	// metadata from the domain query response.
+	Status []string
 
 	// DataSource indicates the source of retrieved domain metadata.
 	DataSource string
@@ -168,7 +181,7 @@ func (d Domain) Report() string {
 	_, _ = fmt.Fprintf(
 		&summary,
 		"* Status: %s%s",
-		d.Status,
+		d.StatusFormatted,
 		nagios.CheckOutputEOL,
 	)
 
