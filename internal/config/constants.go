@@ -19,6 +19,7 @@ const (
 	brandingFlagHelp                string = "Toggles emission of branding details with plugin status details. This output is disabled by default."
 	payloadFormatVersionFlagHelp    string = "Specifies the format version to use when generating the (optional) domain metadata payload. Version 0 is unstable."
 	payloadFlagHelp                 string = "Toggles emission of encoded domain chain payload. This output is disabled by default."
+	hideThresholdsFlagHelp          string = "Hides the thresholds section in the detailed plugin output."
 	disableReferralLookupsFlagHelp  string = "Disables WHOIS server referral lookups. Lookups are enabled by default."
 	domainExpireAgeWarningFlagHelp  string = "The number of days remaining before domain expiration when a WARNING state is triggered."
 	domainExpireAgeCriticalFlagHelp string = "The number of days remaining before domain expiration when a CRITICAL state is triggered."
@@ -32,6 +33,7 @@ const (
 	defaultLogLevel               string = "info"
 	defaultPayload                bool   = false
 	defaultPayloadFormatVersion   int    = 0 // see https://github.com/atc0005/domain-payload/blob/master/format/CHANGES.md for details
+	defaultHideThresholds         bool   = false
 	defaultDisableReferralLookups bool   = false
 	defaultBranding               bool   = false
 	defaultDisplayVersionAndExit  bool   = false
