@@ -31,6 +31,11 @@ func main() {
 
 	plugin := nagios.NewPlugin()
 
+	// Override default section headers with our custom values.
+	// plugin.SetErrorsLabel("VALIDATION ERRORS")
+	// plugin.SetDetailedInfoLabel("VALIDATION CHECKS REPORT")
+	plugin.SetEncodedPayloadLabel("DOMAIN METADATA PAYLOAD")
+
 	// defer this from the start so it is the last deferred function to run
 	defer plugin.ReturnCheckResults()
 
@@ -85,6 +90,44 @@ func main() {
 	var err error
 
 	var d *metadata.Domain
+
+	// We run this function next to last so that we have access to the latest
+	// state of the plugin, including any errors registered with the plugin
+	// (e.g., after any annotations have been applied).
+	defer func(md **metadata.Domain, p *nagios.Plugin, c *config.Config) {
+		if cfg.EmitPayload {
+			// We intentionally use different var names to prevent capturing
+			// outside variable values at time of deferring this closure.
+			payloadErr := addDomainPayload(**md, p, c)
+			if payloadErr != nil {
+				log.Error().
+					Err(payloadErr).
+					Msg("failed to add encoded payload")
+
+				// addDomainPayload will record any errors in the generated
+				// payload that were previously registered with the plugin
+				// (e.g., failure to connect to a service, timeout, etc.).
+				// This error is registered for display in plugin output and
+				// not for the payload (since at this point we failed to
+				// create the payload).
+				plugin.Errors = append(plugin.Errors, payloadErr)
+
+				plugin.ExitStatusCode = nagios.StateUNKNOWNExitCode
+				plugin.ServiceOutput = fmt.Sprintf(
+					"%s: Failed to add encoded payload",
+					nagios.StateUNKNOWNLabel,
+				)
+
+				return
+			}
+		}
+		// We use pointers so that the deferred function will access the
+		// latest value for the variable at the time of execution (otherwise
+		// it would capture only the value at the time the function is
+		// deferred). In the case of the [metadata.Domain] value we use a
+		// pointer to a pointer for the same reason: by the time this function
+		// is called the pointer will point to a different value.
+	}(&d, plugin, cfg)
 
 	// We track the datasource locally for scenarios where we fail to resolve
 	// metadata for a given domain.

@@ -4,6 +4,16 @@ github.com/alecthomas/kingpin/v2
 # github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
 ## explicit; go 1.15
 github.com/alecthomas/units
+# github.com/atc0005/domain-payload v0.1.0
+## explicit; go 1.19
+github.com/atc0005/domain-payload
+github.com/atc0005/domain-payload/format/common
+github.com/atc0005/domain-payload/format/ffc
+github.com/atc0005/domain-payload/format/internal/shared
+github.com/atc0005/domain-payload/format/v0
+github.com/atc0005/domain-payload/format/v1
+github.com/atc0005/domain-payload/input
+github.com/atc0005/domain-payload/internal/textutils
 # github.com/atc0005/go-nagios v0.20.0
 ## explicit; go 1.21
 github.com/atc0005/go-nagios

@@ -2,6 +2,8 @@ github.com/alecthomas/kingpin/v2 v2.4.0 h1:f48lwail6p8zpO1bC4TxtqACaGqHYA22qkHjH
 github.com/alecthomas/kingpin/v2 v2.4.0/go.mod h1:0gyi0zQnjuFk8xrkNKamJoyUo382HRL7ATRpFZCw6tE=
 github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=
 github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b/go.mod h1:fvzegU4vN3H1qMT+8wDmzjAcDONcgo2/SZ/TyfdUOFs=
+github.com/atc0005/domain-payload v0.1.0 h1:HxhGjAqoqY3Iby8QNhkh+wpZENVFpQY0JzZjicMoDWE=
+github.com/atc0005/domain-payload v0.1.0/go.mod h1:N8DJW4nYhZHnjN6taCQSM24Xqp6jU5i4xxrz2Oysi7M=
 github.com/atc0005/go-nagios v0.20.0 h1:idVKV55FDo83lybEpwLqMCI3wkFhqySyVAgKQ0/PoVs=
 github.com/atc0005/go-nagios v0.20.0/go.mod h1:8EkdQjkEQOBXFR2P2CKLK7He/2XdRrJBwX4nSCNPFY8=
 github.com/atc0005/rdapbootstrap v0.1.2 h1:UFdClMUCbp5ECMiYSc8ErcgugEg8WKJHsTPLso9lcDM=

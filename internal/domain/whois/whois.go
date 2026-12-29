@@ -72,6 +72,7 @@ func New(whoisInfo *whoisparser.WhoisInfo, ageWarning time.Time, ageCritical tim
 		AgeCriticalThreshold: ageCritical,
 		Name:                 domainName(whoisInfo),
 		Status:               domainStatus(whoisInfo),
+		StatusFormatted:      domainStatusFormatted(whoisInfo),
 		DataSource:           metadata.DataSourceWHOIS,
 		RegistrarName:        registrarName(whoisInfo),
 		RegistrantName:       registrantName(whoisInfo),
@@ -95,9 +96,24 @@ func domainName(w *whoisparser.WhoisInfo) string {
 	return metadata.DefaultWhoISPlaceholderValue
 }
 
-// domainStatus provides the domain status value from the WhoIS record or the
-// fallback/placeholder value for the field.
-func domainStatus(w *whoisparser.WhoisInfo) string {
+// domainStatus provides the domain status value from the WhoIS record or an
+// empty collection to signify that there were no status values obtained for
+// the domain.
+func domainStatus(w *whoisparser.WhoisInfo) []string {
+	if w.Domain != nil && len(w.Domain.Status) != 0 {
+		return w.Domain.Status
+	}
+
+	// Provide an empty collection instead of potentially returning nil. This
+	// is out of an abundance of caution for any further processing that may
+	// be applied to normalize domain status values.
+	return []string{}
+}
+
+// domainStatusFormatted provides a formatted version of the domain status
+// value from the WhoIS record or the fallback/placeholder value for the
+// field.
+func domainStatusFormatted(w *whoisparser.WhoisInfo) string {
 	if w.Domain != nil && len(w.Domain.Status) != 0 {
 		return strings.Join(w.Domain.Status, ", ")
 	}
