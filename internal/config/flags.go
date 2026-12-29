@@ -12,6 +12,8 @@ import "flag"
 // handleFlagsConfig wraps flag setup code into a bundle for potential ease of
 // use and future testability
 func (c *Config) handleFlagsConfig() {
+	flag.BoolVar(&c.EmitPayload, "payload", defaultPayload, payloadFlagHelp)
+	flag.IntVar(&c.PayloadFormatVersion, "payload-format", defaultPayloadFormatVersion, payloadFormatVersionFlagHelp)
 
 	flag.BoolVar(&c.EmitBranding, "branding", defaultBranding, brandingFlagHelp)
 

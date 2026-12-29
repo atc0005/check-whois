@@ -84,6 +84,7 @@ func New(domain *rdap.Domain, bootstrapRegistryFile []byte, ageWarning time.Time
 		AgeCriticalThreshold: ageCritical,
 		Name:                 domain.LDHName,
 		Status:               domainStatus(domain),
+		StatusFormatted:      domainStatusFormatted(domain),
 		DataSource:           metadata.DataSourceRDAP,
 		RDAPDNSBootstrap:     bootstrapMetadata,
 		RegistrarName:        registrarName(domain),
@@ -98,9 +99,24 @@ func New(domain *rdap.Domain, bootstrapRegistryFile []byte, ageWarning time.Time
 
 }
 
-// domainStatus provides the domain status value from the RDAP record or the
-// fallback/placeholder value for the field.
-func domainStatus(d *rdap.Domain) string {
+// domainStatus provides the domain status value from the WhoIS record or an
+// empty collection to signify that there were no status values obtained for
+// the domain.
+func domainStatus(d *rdap.Domain) []string {
+	if len(d.Status) != 0 {
+		// TODO: Might need to handle deduplication of status values.
+		return d.Status
+	}
+
+	// Provide an empty collection instead of potentially returning nil. This
+	// is out of an abundance of caution for any further processing that may
+	// be applied to normalize domain status values.
+	return []string{}
+}
+
+// domainStatusFormatted provides a formatted version of the domain status
+// value from the RDAP record or the fallback/placeholder value for the field.
+func domainStatusFormatted(d *rdap.Domain) string {
 	if len(d.Status) != 0 {
 		// TODO: Might need to handle deduplication of status values.
 		return strings.Join(d.Status, ", ")
