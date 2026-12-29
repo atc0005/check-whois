@@ -21,6 +21,8 @@ import (
 
 func TestConfigureThresholdOutput(t *testing.T) {
 	t.Parallel()
+
+	const thresholdsLabel = "Custom thresholds"
 	for _, tc := range []struct {
 		name string
 		hide bool
@@ -30,6 +32,7 @@ func TestConfigureThresholdOutput(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			plugin := nagios.NewPlugin()
+			plugin.SetThresholdsLabel(thresholdsLabel)
 			plugin.ServiceOutput = "CRITICAL: domain is expiring"
 			plugin.LongServiceOutput = "Domain: example.test"
 			plugin.AddError(metadata.ErrDomainExpiring)
@@ -47,7 +50,7 @@ func TestConfigureThresholdOutput(t *testing.T) {
 			if !strings.Contains(output.String(), "Domain: example.test") {
 				t.Fatalf("detailed output was omitted: %s", &output)
 			}
-			if hasThresholds := strings.Contains(output.String(), "**THRESHOLDS**"); hasThresholds == tc.hide {
+			if hasThresholds := strings.Contains(output.String(), "**"+thresholdsLabel+"**"); hasThresholds == tc.hide {
 				t.Errorf("threshold section present = %v with hide-thresholds=%v; output:\n%s", hasThresholds, tc.hide, &output)
 			}
 		})
