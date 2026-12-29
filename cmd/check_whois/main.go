@@ -134,6 +134,10 @@ func main() {
 		// is called the pointer will point to a different value.
 	}(&d, plugin, cfg)
 
+	// Annotate all errors (if any) with remediation advice just before
+	// generating the domain metadata payload and ending plugin execution.
+	defer annotateErrors(plugin)
+
 	// We track the datasource locally for scenarios where we fail to resolve
 	// metadata for a given domain.
 	var dataSource string
