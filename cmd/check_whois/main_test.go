@@ -50,7 +50,7 @@ func TestConfigureThresholdOutput(t *testing.T) {
 			if !strings.Contains(output.String(), "Domain: example.test") {
 				t.Fatalf("detailed output was omitted: %s", &output)
 			}
-			if hasThresholds := strings.Contains(output.String(), "**"+thresholdsLabel+"**"); hasThresholds == tc.hide {
+			if hasThresholds := strings.Contains(output.String(), thresholdsLabel); hasThresholds == tc.hide {
 				t.Errorf("threshold section present = %v with hide-thresholds=%v; output:\n%s", hasThresholds, tc.hide, &output)
 			}
 		})
