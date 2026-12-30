@@ -11,9 +11,51 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/atc0005/check-whois/internal/config"
+	"github.com/atc0005/check-whois/internal/domain/metadata"
 
 	"github.com/atc0005/go-nagios"
 )
+
+func TestConfigureThresholdOutput(t *testing.T) {
+	t.Parallel()
+
+	const thresholdsLabel = "Custom thresholds"
+	for _, tc := range []struct {
+		name string
+		hide bool
+	}{
+		{name: "default"},
+		{name: "hidden", hide: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			plugin := nagios.NewPlugin()
+			plugin.SetThresholdsLabel(thresholdsLabel)
+			plugin.ServiceOutput = "CRITICAL: domain is expiring"
+			plugin.LongServiceOutput = "Domain: example.test"
+			plugin.AddError(metadata.ErrDomainExpiring)
+			plugin.ExitStatusCode = nagios.StateCRITICALExitCode
+			plugin.SkipOSExit()
+
+			var output strings.Builder
+			plugin.SetOutputTarget(&output)
+			cfg := &config.Config{AgeWarning: 30, AgeCritical: 15, HideThresholds: tc.hide}
+			now := time.Date(2026, time.December, 29, 0, 0, 0, 0, time.UTC)
+
+			configureThresholdOutput(plugin, cfg, now.AddDate(0, 0, 30), now.AddDate(0, 0, 15))
+			plugin.ReturnCheckResults()
+
+			if !strings.Contains(output.String(), "Domain: example.test") {
+				t.Fatalf("detailed output was omitted: %s", &output)
+			}
+			if hasThresholds := strings.Contains(output.String(), "**"+thresholdsLabel+"**"); hasThresholds == tc.hide {
+				t.Errorf("threshold section present = %v with hide-thresholds=%v; output:\n%s", hasThresholds, tc.hide, &output)
+			}
+		})
+	}
+}
 
 // TestEmptyClientPerfDataAndConstructedPluginProducesDefaultTimeMetric
 // asserts that omitted performance data from client code produces a default

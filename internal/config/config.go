@@ -99,6 +99,9 @@ type Config struct {
 	// included at the bottom of plugin output.
 	EmitPayload bool
 
+	// HideThresholds suppresses the thresholds section in plugin output.
+	HideThresholds bool
+
 	// DisableReferralLookups controls whether WHOIS server referral lookups
 	// should be disabled.
 	DisableReferralLookups bool
