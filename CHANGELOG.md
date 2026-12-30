@@ -26,6 +26,25 @@ The following types of changes will be recorded in this file:
 
 - placeholder
 
+## [v0.7.0] - 2026-12-30
+
+### Added
+
+- (GH-905) Add support for embedding an encoded JSON payload
+- (GH-907) Add an option to hide the thresholds section
+  - credit: [@Pr0x1maa](https://github.com/Pr0x1maa)
+- (GH-909) Add error annotations to plugin output
+
+### Changed
+
+- (GH-901) Go Dependency: Bump golang.org/x/crypto from 0.61.0 to 0.62.0
+- (GH-914) Reduce specificity of thresholds label match
+
+### Fixed
+
+- (GH-899) Fix golangci-lint install URL
+- (GH-910) Fix incorrect project URL
+
 ## [v0.6.1] - 2026-12-12
 
 ### Changed
@@ -961,7 +980,8 @@ Features of this release:
   - choice of `disabled`, `panic`, `fatal`, `error`, `warn`, `info` (the
     default), `debug` or `trace`.
 
-[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.7.0...HEAD
+[v0.7.0]: https://github.com/atc0005/check-whois/releases/tag/v0.7.0
 [v0.6.1]: https://github.com/atc0005/check-whois/releases/tag/v0.6.1
 [v0.6.0]: https://github.com/atc0005/check-whois/releases/tag/v0.6.0
 [v0.5.17]: https://github.com/atc0005/check-whois/releases/tag/v0.5.17
