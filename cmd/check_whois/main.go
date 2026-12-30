@@ -27,6 +27,20 @@ import (
 	"github.com/atc0005/rdapbootstrap"
 )
 
+func configureThresholdOutput(
+	plugin *nagios.Plugin, cfg *config.Config, warning, critical time.Time,
+) {
+	plugin.WarningThreshold = fmt.Sprintf(
+		"Expires before %v (%d days)", warning.Format(metadata.DomainDateLayout), cfg.AgeWarning,
+	)
+	plugin.CriticalThreshold = fmt.Sprintf(
+		"Expires before %v (%d days)", critical.Format(metadata.DomainDateLayout), cfg.AgeCritical,
+	)
+	if cfg.HideThresholds {
+		plugin.HideThresholdsSection()
+	}
+}
+
 func main() {
 
 	plugin := nagios.NewPlugin()
@@ -67,16 +81,7 @@ func main() {
 	domainExpireAgeWarning := now.AddDate(0, 0, cfg.AgeWarning)
 	domainExpireAgeCritical := now.AddDate(0, 0, cfg.AgeCritical)
 
-	plugin.WarningThreshold = fmt.Sprintf(
-		"Expires before %v (%d days)",
-		domainExpireAgeWarning.Format(metadata.DomainDateLayout),
-		cfg.AgeWarning,
-	)
-	plugin.CriticalThreshold = fmt.Sprintf(
-		"Expires before %v (%d days)",
-		domainExpireAgeCritical.Format(metadata.DomainDateLayout),
-		cfg.AgeCritical,
-	)
+	configureThresholdOutput(plugin, cfg, domainExpireAgeWarning, domainExpireAgeCritical)
 
 	if cfg.EmitBranding {
 		// If enabled, show application details at end of notification
