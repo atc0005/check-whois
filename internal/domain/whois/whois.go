@@ -19,6 +19,13 @@ import (
 
 // New instantiates a new Metadata type from parsed WHOIS data.
 func New(whoisInfo *whoisparser.WhoisInfo, ageWarning time.Time, ageCritical time.Time) (*metadata.Domain, error) {
+	if whoisInfo == nil || whoisInfo.Domain == nil {
+		return nil, fmt.Errorf(
+			"unable to evaluate domain metadata: %w",
+			metadata.ErrMissingValue,
+		)
+	}
+
 	var expirationDate time.Time
 	var updatedDate time.Time
 	var createdDate time.Time
