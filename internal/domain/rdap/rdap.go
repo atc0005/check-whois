@@ -21,6 +21,13 @@ import (
 
 // New instantiates a new Metadata type from parsed RDAP domain data.
 func New(domain *rdap.Domain, bootstrapRegistryFile []byte, ageWarning time.Time, ageCritical time.Time) (*metadata.Domain, error) {
+	if domain == nil {
+		return nil, fmt.Errorf(
+			"unable to evaluate domain metadata: %w",
+			metadata.ErrMissingValue,
+		)
+	}
+
 	var expirationDate time.Time
 	var updatedDate time.Time
 	var createdDate time.Time
@@ -32,13 +39,6 @@ func New(domain *rdap.Domain, bootstrapRegistryFile []byte, ageWarning time.Time
 		return nil, fmt.Errorf(
 			"unable to parse RDAP bootstrap file for Domain Name System registrations: %w; %w",
 			err,
-			metadata.ErrMissingValue,
-		)
-	}
-
-	if domain == nil {
-		return nil, fmt.Errorf(
-			"unable to evaluate domain metadata: %w",
 			metadata.ErrMissingValue,
 		)
 	}
