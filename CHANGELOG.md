@@ -26,6 +26,13 @@ The following types of changes will be recorded in this file:
 
 - placeholder
 
+## [v0.7.1] - 2026-12-31
+
+### Fixed
+
+- (GH-920) Add missing guard against nil domain metadata
+- (GH-923) Fix `metadata.FormattedExpiration` func
+
 ## [v0.7.0] - 2026-12-30
 
 ### Added
@@ -980,7 +987,8 @@ Features of this release:
   - choice of `disabled`, `panic`, `fatal`, `error`, `warn`, `info` (the
     default), `debug` or `trace`.
 
-[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/atc0005/check-whois/compare/v0.7.1...HEAD
+[v0.7.1]: https://github.com/atc0005/check-whois/releases/tag/v0.7.1
 [v0.7.0]: https://github.com/atc0005/check-whois/releases/tag/v0.7.0
 [v0.6.1]: https://github.com/atc0005/check-whois/releases/tag/v0.6.1
 [v0.6.0]: https://github.com/atc0005/check-whois/releases/tag/v0.6.0
